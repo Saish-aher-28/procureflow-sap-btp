@@ -1,0 +1,26 @@
+{
+  "SUP-TECH": {
+    "supplierCode": "SUP-TECH",
+    "supplierName": "Pinebridge Technology Services",
+    "contactEmail": "orders@pinebridge.example",
+    "contactPhone": "+91 80 5550 0100",
+    "address": "16 Cedar Avenue, Bengaluru",
+    "active": true
+  },
+  "SUP-DESK": {
+    "supplierCode": "SUP-DESK",
+    "supplierName": "Cedarline Office Supply",
+    "contactEmail": "sales@cedarline.example",
+    "contactPhone": "+91 22 5550 0200",
+    "address": "24 Grove Lane, Mumbai",
+    "active": true
+  },
+  "SUP-NEW": {
+    "supplierCode": "SUP-NEW",
+    "supplierName": "Eastgrove Business Services",
+    "contactEmail": "sales@eastgrove.example",
+    "contactPhone": "+91 44 5550 0300",
+    "address": "12 River Street, Chennai",
+    "active": true
+  }
+}

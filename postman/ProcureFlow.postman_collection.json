@@ -1,0 +1,626 @@
+{
+  "info": {
+    "name": "ProcureFlow SAP BTP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Employee metadata",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/$metadata"
+      }
+    },
+    {
+      "name": "Create laptop draft",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/createDraft",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productID\": \"00000000-0000-4000-8000-000000000024\",\n  \"quantity\": 1,\n  \"businessJustification\": \"Postman demonstration\",\n  \"priority\": \"NORMAL\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.equal(200));",
+              "pm.environment.set(\"requestId\", pm.response.json().value);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read draft",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/Requests({{requestId}})"
+      }
+    },
+    {
+      "name": "Edit laptop draft",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/editDraft",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestID\": \"{{requestId}}\",\n  \"productID\": \"00000000-0000-4000-8000-000000000024\",\n  \"quantity\": 2,\n  \"businessJustification\": \"Engineering delivery\",\n  \"priority\": \"HIGH\",\n  \"version\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit laptop request",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/Requests({{requestId}})/EmployeeService.submitRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Manager approval",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "meera",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/manager/Requests({{requestId}})/ManagerService.approveRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"comments\": \"Confirmed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Finance approval",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "tara",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/finance/Requests({{requestId}})/FinanceService.approveRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"comments\": \"Budget confirmed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Read approval history",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/Requests({{requestId}})/history?$orderby=timestamp"
+      }
+    },
+    {
+      "name": "Create automatic approval draft",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/createDraft",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productID\": \"00000000-0000-4000-8000-000000000021\",\n  \"quantity\": 1,\n  \"businessJustification\": \"Postman demonstration\",\n  \"priority\": \"NORMAL\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.equal(200));",
+              "pm.environment.set(\"automaticId\", pm.response.json().value);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit low-value request",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/Requests({{automaticId}})/EmployeeService.submitRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Create draft for rejection",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/createDraft",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productID\": \"00000000-0000-4000-8000-000000000022\",\n  \"quantity\": 1,\n  \"businessJustification\": \"Postman demonstration\",\n  \"priority\": \"NORMAL\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.equal(200));",
+              "pm.environment.set(\"rejectionId\", pm.response.json().value);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit request for rejection",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/Requests({{rejectionId}})/EmployeeService.submitRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Manager rejection",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "meera",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/manager/Requests({{rejectionId}})/ManagerService.rejectRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"comments\": \"Already covered by another request\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create draft for cancellation",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/createDraft",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productID\": \"00000000-0000-4000-8000-000000000022\",\n  \"quantity\": 1,\n  \"businessJustification\": \"Postman demonstration\",\n  \"priority\": \"NORMAL\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.equal(200));",
+              "pm.environment.set(\"cancellationId\", pm.response.json().value);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancel own draft",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "asha",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/employee/Requests({{cancellationId}})/EmployeeService.cancelRequest",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Synchronize supplier",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "dev",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/catalog/synchronizeSupplier",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplierCode\": \"SUP-NEW\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard summary",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "dev",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/dashboard/summary()"
+      }
+    },
+    {
+      "name": "Department expenditure",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "dev",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/dashboard/Expenditure?$orderby=department"
+      }
+    },
+    {
+      "name": "Pending approvals",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "dev",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/dashboard/PendingApprovals?$top=25"
+      }
+    },
+    {
+      "name": "Status distribution",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "dev",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{demoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/odata/v4/dashboard/StatusDistribution"
+      }
+    }
+  ]
+}

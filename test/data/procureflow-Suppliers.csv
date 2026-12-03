@@ -1,0 +1,6 @@
+ID,supplierCode,supplierName,contactEmail,active
+00000000-0000-4000-8000-000000000011,SUP-TECH,Pinebridge Technology,orders@pinebridge.example,true
+00000000-0000-4000-8000-000000000012,SUP-DESK,Cedarline Office Supply,sales@cedarline.example,true
+00000000-0000-4000-8000-000000000013,SUP-CLOUD,Juniper Bay Cloud Services,procurement@juniperbay.example,true
+00000000-0000-4000-8000-000000000014,SUP-NET,Bluehaven Network Supply,orders@bluehaven.example,true
+00000000-0000-4000-8000-000000000015,SUP-OFF,Mapleline Workplace Goods,sales@mapleline.example,true

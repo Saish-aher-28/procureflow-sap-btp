@@ -1,0 +1,31 @@
+name: ProcureFlow CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run check:secrets
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run compile
+      - run: npm test
+      - run: npm run build:frontend
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-artifacts
+          if-no-files-found: warn
+          path: |
+            package-lock.json
+            coverage/
+            dist/ui/
+            test-results/

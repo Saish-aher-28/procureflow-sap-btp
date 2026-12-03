@@ -1,0 +1,17 @@
+ID,productCode,productName,description,category,unitPrice,currency,supplier_ID,active
+00000000-0000-4000-8000-000000000021,P-DOCK,USB-C docking station,USB-C docking station,Hardware,9999.99,INR,00000000-0000-4000-8000-000000000011,true
+00000000-0000-4000-8000-000000000022,P-SOFT,Annual design software subscription,Annual design software subscription,Software,10000.00,INR,00000000-0000-4000-8000-000000000011,true
+00000000-0000-4000-8000-000000000023,P-DESK,Adjustable standing desk,Adjustable standing desk,Office,50000.00,INR,00000000-0000-4000-8000-000000000012,true
+00000000-0000-4000-8000-000000000024,P-LAP,Engineering laptop,Engineering laptop,Hardware,50000.01,INR,00000000-0000-4000-8000-000000000011,true
+00000000-0000-4000-8000-000000000025,P-ULTRA,Ultralight business laptop,14-inch notebook with 16 GB memory and 512 GB SSD,Laptops,68900.00,INR,00000000-0000-4000-8000-000000000011,true
+00000000-0000-4000-8000-000000000026,P-MON27,27-inch QHD monitor,Height-adjustable display with DisplayPort and HDMI,Monitors,18900.00,INR,00000000-0000-4000-8000-000000000011,true
+00000000-0000-4000-8000-000000000027,P-MON24,24-inch office monitor,Full HD display for standard desks,Monitors,8750.00,INR,00000000-0000-4000-8000-000000000011,true
+00000000-0000-4000-8000-000000000028,P-KEY,Low-profile wireless keyboard,Rechargeable keyboard with number pad,Keyboards,3250.00,INR,00000000-0000-4000-8000-000000000015,true
+00000000-0000-4000-8000-000000000029,P-MOUSE,Ergonomic wireless mouse,Right-handed vertical mouse with USB receiver,Mice,2180.00,INR,00000000-0000-4000-8000-000000000015,true
+00000000-0000-4000-8000-00000000002a,P-CHAIR,Adjustable task chair,Mesh back and adjustable lumbar support,Furniture,15400.00,INR,00000000-0000-4000-8000-000000000012,true
+00000000-0000-4000-8000-00000000002b,P-PDF,PDF editor annual licence,One named user for document editing,Software,7450.00,INR,00000000-0000-4000-8000-000000000013,true
+00000000-0000-4000-8000-00000000002c,P-CLOUD,Managed cloud backup subscription,Annual backup allowance for a department,Cloud subscriptions,72000.00,INR,00000000-0000-4000-8000-000000000013,true
+00000000-0000-4000-8000-00000000002d,P-SWITCH,24-port managed network switch,Rack-mount gigabit switch with PoE,Networking,32800.00,INR,00000000-0000-4000-8000-000000000014,true
+00000000-0000-4000-8000-00000000002e,P-AP,Wi-Fi 6 access point,Ceiling mount access point with PoE,Networking,11900.00,INR,00000000-0000-4000-8000-000000000014,true
+00000000-0000-4000-8000-00000000002f,P-STAND,Aluminium laptop stand,Folding riser for a shared desk,Office accessories,1850.00,INR,00000000-0000-4000-8000-000000000015,true
+00000000-0000-4000-8000-000000000040,P-HEAD,USB headset with boom mic,Wired headset for calls and meetings,Office accessories,3850.00,INR,00000000-0000-4000-8000-000000000015,true

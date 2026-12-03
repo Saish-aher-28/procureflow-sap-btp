@@ -1,0 +1,10 @@
+{
+  "file_suffixes": {
+    "hdbtable": { "plugin_name": "com.sap.hana.di.table" },
+    "hdbview": { "plugin_name": "com.sap.hana.di.view" },
+    "hdbconstraint": { "plugin_name": "com.sap.hana.di.constraint" },
+    "hdbindex": { "plugin_name": "com.sap.hana.di.index" },
+    "hdbtabledata": { "plugin_name": "com.sap.hana.di.tabledata" },
+    "csv": { "plugin_name": "com.sap.hana.di.tabledata.source" }
+  }
+}

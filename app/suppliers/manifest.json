@@ -1,0 +1,126 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "procureflow.suppliers",
+    "type": "application",
+    "title": "Manage suppliers",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/catalog/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "RequestsList",
+          "target": "RequestsList"
+        },
+        {
+          "pattern": "Suppliers({key}):?query:",
+          "name": "RequestObject",
+          "target": "RequestObject"
+        }
+      ],
+      "targets": {
+        "RequestsList": {
+          "type": "Component",
+          "id": "RequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Suppliers",
+              "initialLoad": "Enabled",
+              "variantManagement": "Page",
+              "navigation": {
+                "Suppliers": {
+                  "detail": {
+                    "route": "RequestObject"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "actions": {
+                    "CreateSupplier": {
+                      "text": "Create supplier",
+                      "press": "procureflow.shared.CatalogActions.createSupplier",
+                      "requiresSelection": false
+                    },
+                    "SyncSupplier": {
+                      "text": "Synchronize supplier",
+                      "press": "procureflow.shared.CatalogActions.synchronize",
+                      "requiresSelection": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequestObject": {
+          "type": "Component",
+          "id": "RequestObject",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Suppliers",
+              "content": {
+                "header": {
+                  "actions": {
+                    "EditRecord": {
+                      "text": "Edit",
+                      "press": "procureflow.shared.CatalogActions.editSupplier"
+                    },
+                    "ToggleActive": {
+                      "text": "Activate / deactivate",
+                      "press": "procureflow.shared.CatalogActions.toggleSupplier"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flexEnabled": false
+  }
+}

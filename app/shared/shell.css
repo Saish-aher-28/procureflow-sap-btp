@@ -1,0 +1,118 @@
+[hidden] {
+  display: none !important;
+}
+
+.pf-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  padding: 0.65rem clamp(1rem, 3vw, 2.5rem);
+  background: #fff;
+  border-bottom: 1px solid #d7e0ea;
+  color: #182b40;
+  font:
+    600 0.875rem/1.4 '72',
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+
+.pf-brand,
+.pf-shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pf-brand {
+  color: #182b40;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.pf-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: #0057b8;
+  border-radius: 0.45rem;
+  color: white;
+  font-size: 0.82rem;
+}
+
+.pf-workspace-title {
+  padding-left: 1rem;
+  border-left: 1px solid #d7e0ea;
+  color: #425b73;
+}
+
+.pf-shell-actions {
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+}
+
+.pf-shell-actions > a,
+.pf-shell summary {
+  color: #00499a;
+  padding: 0.3rem;
+}
+
+.pf-shell details {
+  position: relative;
+}
+
+.pf-shell summary {
+  cursor: pointer;
+}
+
+.pf-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 5;
+  min-width: 12rem;
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.3rem;
+  background: white;
+  border: 1px solid #d7e0ea;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.4rem 1rem #18365a14;
+}
+
+.pf-menu :is(a, button) {
+  padding: 0.55rem;
+  color: #00499a;
+  font: inherit;
+  text-align: start;
+  background: #fff;
+  border: 0;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.pf-menu :is(a, button):hover {
+  background: #eaf3fc;
+}
+
+.pf-menu p {
+  margin: 0.3rem 0.55rem;
+  color: #425b73;
+}
+
+@media (max-width: 42rem) {
+  .pf-shell-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-inline-start: 0;
+    gap: 0.25rem;
+  }
+
+  .pf-shell-actions details:first-child .pf-menu {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+}

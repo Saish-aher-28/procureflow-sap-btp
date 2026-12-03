@@ -1,0 +1,198 @@
+{
+  "name": "procureflow-sap-btp",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "workspaces": [
+    "router"
+  ],
+  "scripts": {
+    "start": "node scripts/local.js",
+    "start:cap": "cds-serve",
+    "start:mock": "node mock-services/supplier-api/server.js",
+    "db:init": "cds deploy --to sqlite:procureflow.sqlite",
+    "compile": "cds compile srv --to csn",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest --runInBand --coverage",
+    "test:browser": "playwright test",
+    "test:portable": "node --experimental-test-coverage test/portable.test.js",
+    "build:frontend": "ui5 build --clean-dest --dest dist/ui",
+    "build:frontend:offline": "ui5 build --all --clean-dest --dest dist/ui",
+    "build:cf": "node scripts/build-cloud.js",
+    "build:mta": "mbt build",
+    "preflight": "bash scripts/preflight.sh",
+    "check:secrets": "node scripts/check-secrets.js"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^3.0.0",
+    "@sap-cloud-sdk/http-client": "^4.0.0",
+    "@sap/cds": "^10.0.0",
+    "@sap/xssec": "^4.0.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.0",
+    "@cap-js/sqlite": "^3.0.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.53.0",
+    "@sap/cds-dk": "^10.0.0",
+    "@ui5/cli": "^4.0.0",
+    "eslint": "^10.16.0",
+    "globals": "^16.0.0",
+    "jest": "^30.0.0",
+    "prettier": "^3.0.0"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "*": false,
+            "asha": {
+              "password": "demo",
+              "roles": [
+                "Employee"
+              ]
+            },
+            "ravi": {
+              "password": "demo",
+              "roles": [
+                "Employee"
+              ]
+            },
+            "meera": {
+              "password": "demo",
+              "roles": [
+                "Manager"
+              ]
+            },
+            "arjun": {
+              "password": "demo",
+              "roles": [
+                "Manager"
+              ]
+            },
+            "tara": {
+              "password": "demo",
+              "roles": [
+                "Finance"
+              ]
+            },
+            "dev": {
+              "password": "demo",
+              "roles": [
+                "Admin"
+              ]
+            }
+          }
+        },
+        "[test]": {
+          "kind": "mocked",
+          "users": {
+            "*": false,
+            "asha": {
+              "password": "demo",
+              "roles": [
+                "Employee"
+              ]
+            },
+            "ravi": {
+              "password": "demo",
+              "roles": [
+                "Employee"
+              ]
+            },
+            "meera": {
+              "password": "demo",
+              "roles": [
+                "Manager"
+              ]
+            },
+            "arjun": {
+              "password": "demo",
+              "roles": [
+                "Manager"
+              ]
+            },
+            "tara": {
+              "password": "demo",
+              "roles": [
+                "Finance"
+              ]
+            },
+            "dev": {
+              "password": "demo",
+              "roles": [
+                "Admin"
+              ]
+            }
+          }
+        },
+        "[production]": {
+          "kind": "xsuaa"
+        }
+      },
+      "db": {
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": ":memory:"
+          },
+          "data": [
+            "test/data"
+          ]
+        },
+        "[test]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": ":memory:"
+          },
+          "data": [
+            "test/data"
+          ]
+        },
+        "[production]": {
+          "kind": "hana"
+        }
+      },
+      "destinations": {
+        "[production]": true
+      }
+    },
+    "features": {
+      "assert_integrity": "db"
+    }
+  },
+  "jest": {
+    "testMatch": [
+      "**/test/unit/*.test.js",
+      "**/test/integration/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "srv/**/*.js",
+      "server.js",
+      "mock-services/supplier-api/server.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "json-summary"
+    ],
+    "testTimeout": 15000
+  },
+  "overrides": {
+    "@sap/approuter": {
+      "ws": "8.23.1"
+    },
+    "glob@>=9 <14.0.6": "14.0.7",
+    "minimatch@>=7 <11.0.8": "11.0.10",
+    "@ui5/project": {
+      "pacote": "22.0.2"
+    }
+  }
+}

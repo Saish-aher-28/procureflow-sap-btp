@@ -1,0 +1,139 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "procureflow.manager",
+    "type": "application",
+    "title": "Manager approvals",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/manager/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": "Completed:?query:",
+          "name": "CompletedList",
+          "target": "CompletedList"
+        },
+        {
+          "pattern": ":?query:",
+          "name": "RequestsList",
+          "target": "RequestsList"
+        },
+        {
+          "pattern": "Requests({key}):?query:",
+          "name": "RequestObject",
+          "target": "RequestObject"
+        }
+      ],
+      "targets": {
+        "RequestsList": {
+          "type": "Component",
+          "id": "RequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/PendingRequests",
+              "initialLoad": "Enabled",
+              "variantManagement": "Page",
+              "navigation": {
+                "PendingRequests": {
+                  "detail": {
+                    "route": "RequestObject"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequestObject": {
+          "type": "Component",
+          "id": "RequestObject",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requests",
+              "content": {
+                "header": {
+                  "actions": {
+                    "ApprovalTimeline": {
+                      "text": "Approval timeline",
+                      "press": "procureflow.shared.RequestActions.timeline"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CompletedList": {
+          "type": "Component",
+          "id": "CompletedList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/CompletedRequests",
+              "initialLoad": "Enabled",
+              "variantManagement": "Page",
+              "navigation": {
+                "CompletedRequests": {
+                  "detail": {
+                    "route": "RequestObject"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flexEnabled": false,
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "procureflow.shared.InboxNavigation"
+          }
+        }
+      }
+    }
+  }
+}

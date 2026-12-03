@@ -1,0 +1,7 @@
+ID,employeeCode,login,fullName,email,department,role,manager_ID,active
+00000000-0000-4000-8000-000000000001,E001,asha,Asha Rao,asha@example.test,Engineering,Employee,00000000-0000-4000-8000-000000000003,true
+00000000-0000-4000-8000-000000000002,E002,ravi,Ravi Mehta,ravi@example.test,Operations,Employee,00000000-0000-4000-8000-000000000004,true
+00000000-0000-4000-8000-000000000003,E003,meera,Meera Das,meera@example.test,Engineering,Manager,,true
+00000000-0000-4000-8000-000000000004,E004,arjun,Arjun Shah,arjun@example.test,Operations,Manager,,true
+00000000-0000-4000-8000-000000000005,E005,tara,Tara Roy,tara@example.test,Finance,Finance,,true
+00000000-0000-4000-8000-000000000006,E006,dev,Dev Sen,dev@example.test,Administration,Admin,,true

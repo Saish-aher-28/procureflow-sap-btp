@@ -1,0 +1,12 @@
+node_modules
+coverage
+dist
+gen
+app/resources
+playwright-report
+test-results
+*.cds
+*.csv
+LICENSE
+# Preserve raw npm audit reports.
+docs/audit/*.json

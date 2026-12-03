@@ -1,0 +1,22 @@
+specVersion: '4.0'
+metadata:
+  name: procureflow.launchpad
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: app
+framework:
+  name: SAPUI5
+  version: '1.136.11'
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+    - name: sap.f
+    - name: sap.fe.templates
+builder:
+  componentPreload:
+    excludes:
+      - 'procureflow/launchpad/shared/bootstrap.js'
+      - 'procureflow/launchpad/shared/launchpad.js'
+      - 'procureflow/launchpad/shared/shell.js'

@@ -1,0 +1,15 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "procureflow.launchpad",
+    "type": "application",
+    "title": "ProcureFlow",
+    "applicationVersion": { "version": "1.0.0" }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": { "sap.ui.core": {}, "sap.m": {}, "sap.f": {}, "sap.fe.templates": {} }
+    }
+  }
+}

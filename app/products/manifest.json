@@ -1,0 +1,121 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "procureflow.products",
+    "type": "application",
+    "title": "Manage products",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/catalog/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "RequestsList",
+          "target": "RequestsList"
+        },
+        {
+          "pattern": "Products({key}):?query:",
+          "name": "RequestObject",
+          "target": "RequestObject"
+        }
+      ],
+      "targets": {
+        "RequestsList": {
+          "type": "Component",
+          "id": "RequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Products",
+              "initialLoad": "Enabled",
+              "variantManagement": "Page",
+              "navigation": {
+                "Products": {
+                  "detail": {
+                    "route": "RequestObject"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "actions": {
+                    "CreateProduct": {
+                      "text": "Create product",
+                      "press": "procureflow.shared.CatalogActions.createProduct",
+                      "requiresSelection": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequestObject": {
+          "type": "Component",
+          "id": "RequestObject",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Products",
+              "content": {
+                "header": {
+                  "actions": {
+                    "EditRecord": {
+                      "text": "Edit",
+                      "press": "procureflow.shared.CatalogActions.editProduct"
+                    },
+                    "ToggleActive": {
+                      "text": "Activate / deactivate",
+                      "press": "procureflow.shared.CatalogActions.toggleProduct"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flexEnabled": false
+  }
+}

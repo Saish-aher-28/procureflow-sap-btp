@@ -1,0 +1,57 @@
+_schema-version: '3.3'
+ID: procureflow
+version: 1.1.0
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npm run build:cf
+modules:
+  - name: procureflow-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      memory: 512M
+      stack: cflinuxfs4
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: procureflow-db
+      - name: procureflow-uaa
+      - name: procureflow-destinations
+  - name: procureflow-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      memory: 256M
+    requires:
+      - name: procureflow-db
+  - name: procureflow-router
+    type: approuter.nodejs
+    path: gen/router
+    parameters:
+      memory: 256M
+      keep-existing-routes: true
+    build-parameters:
+      builder: npm-ci
+    requires:
+      - name: procureflow-uaa
+      - name: procureflow-destinations
+      - name: srv-api
+        group: destinations
+        properties:
+          name: procureflow-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+resources:
+  - name: procureflow-db
+    type: org.cloudfoundry.existing-service
+  - name: procureflow-uaa
+    type: org.cloudfoundry.existing-service
+  - name: procureflow-destinations
+    type: org.cloudfoundry.existing-service

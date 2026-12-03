@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProcureFlow</title>
+    <link rel="stylesheet" href="shared/launchpad.css" />
+    <script src="shared/launchpad.js" type="module"></script>
+  </head>
+  <body>
+    <header id="shell"></header>
+    <main>
+      <h1 id="heading">Procurement workspace</h1>
+      <form id="demo-login" hidden>
+        <h2>Sign in</h2>
+        <div id="demo-accounts"></div>
+        <label for="account">Account</label>
+        <input id="account" name="login" autocomplete="username" required />
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button id="show-password" type="button" class="secondary" aria-pressed="false">
+            Show
+          </button>
+        </div>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="login-status" role="status"></p>
+      <nav id="workspaces" class="workspace-links" aria-label="Workspaces"></nav>
+      <section id="overview" aria-labelledby="overview-title" hidden>
+        <h2 id="overview-title">Request overview</h2>
+        <div id="metrics" class="metrics"></div>
+        <p id="overview-status" role="status"></p>
+        <section id="recent-panel" hidden>
+          <h2>Recent requests</h2>
+          <ul id="recent" class="recent-list"></ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

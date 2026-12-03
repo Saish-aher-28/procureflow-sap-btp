@@ -1,0 +1,122 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "procureflow.employee",
+    "type": "application",
+    "title": "Employee requests",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/employee/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "RequestsList",
+          "target": "RequestsList"
+        },
+        {
+          "pattern": "Requests({key}):?query:",
+          "name": "RequestObject",
+          "target": "RequestObject"
+        }
+      ],
+      "targets": {
+        "RequestsList": {
+          "type": "Component",
+          "id": "RequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Requests",
+              "initialLoad": "Enabled",
+              "variantManagement": "Page",
+              "navigation": {
+                "Requests": {
+                  "detail": {
+                    "route": "RequestObject"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "actions": {
+                    "OpenDraftEditor": {
+                      "text": "Create purchase request",
+                      "press": "procureflow.employee.DraftNavigation.open",
+                      "requiresSelection": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequestObject": {
+          "type": "Component",
+          "id": "RequestObject",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requests",
+              "content": {
+                "header": {
+                  "actions": {
+                    "EditDraft": {
+                      "text": "Edit draft",
+                      "press": "procureflow.employee.DraftNavigation.edit",
+                      "visible": "{= %{status} === 'DRAFT' }"
+                    },
+                    "ApprovalTimeline": {
+                      "text": "Approval timeline",
+                      "press": "procureflow.shared.RequestActions.timeline"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flexEnabled": false
+  }
+}
